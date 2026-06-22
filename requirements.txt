@@ -1,0 +1,16 @@
+# Microsoft 365 Agents SDK (Python) — aiohttp host
+microsoft-agents-hosting-aiohttp
+microsoft-agents-hosting-core
+microsoft-agents-authentication-msal
+microsoft-agents-activity
+microsoft-agents-hosting-teams
+
+# Web server + config
+aiohttp
+python-dotenv
+
+# LLM abstraction (provider-agnostic; using Anthropic key for Phase 1)
+litellm
+
+# AWS SDK
+boto3
