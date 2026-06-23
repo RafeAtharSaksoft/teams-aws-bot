@@ -16,6 +16,15 @@ from __future__ import annotations
 
 import sys
 
+# LLM answers can contain emoji/Unicode. The Windows console defaults to the
+# cp1252 codepage, which raises UnicodeEncodeError on print(). Force UTF-8 so
+# the harness renders any answer (this affects the local console only — the
+# Teams bot sends UTF-8 directly and never touches this).
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except (AttributeError, ValueError):
+    pass
+
 from bot import orchestrator
 
 SAMPLES = [

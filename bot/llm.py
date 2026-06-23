@@ -48,11 +48,21 @@ def ask(messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None = Non
         "model": settings.llm_model,
         "messages": messages,
         "max_tokens": settings.llm_max_tokens,
+        # LiteLLM retries transient provider/network errors (incl. the
+        # httpx "Server disconnected" we saw) with backoff.
+        "num_retries": settings.llm_num_retries,
+        # Fail fast rather than hang past the Teams response window.
+        "timeout": settings.llm_timeout,
     }
     if tools:
         kwargs["tools"] = tools
         kwargs["tool_choice"] = "auto"
 
+    # NOTE: this is a SYNCHRONOUS, blocking call. It must NOT run directly on
+    # the asyncio event loop — callers invoke the orchestrator via
+    # asyncio.to_thread so this sync client runs in a worker thread (its
+    # supported context). Running it inside a live event loop can drop the
+    # connection ("Server disconnected").
     resp = litellm.completion(**kwargs)
     message = resp.choices[0].message
 

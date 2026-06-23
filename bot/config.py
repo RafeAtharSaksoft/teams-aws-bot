@@ -35,6 +35,11 @@ class Settings:
     # --- LLM (LiteLLM) ---
     llm_model: str = field(default_factory=lambda: os.environ.get("LLM_MODEL", "anthropic/claude-sonnet-4-6"))
     llm_max_tokens: int = field(default_factory=lambda: int(os.environ.get("LLM_MAX_TOKENS", "1024")))
+    # Retries for transient provider errors (e.g. "Server disconnected").
+    llm_num_retries: int = field(default_factory=lambda: int(os.environ.get("LLM_NUM_RETRIES", "2")))
+    # Per-request timeout (seconds) so a hung call fails fast instead of
+    # stalling past the Teams response window.
+    llm_timeout: int = field(default_factory=lambda: int(os.environ.get("LLM_TIMEOUT", "30")))
 
     # --- AWS ---
     aws_region: str = field(default_factory=lambda: os.environ.get("AWS_REGION", "us-east-1"))
@@ -48,6 +53,9 @@ class Settings:
     dev_allow_anonymous: bool = field(default_factory=lambda: _bool("DEV_ALLOW_ANONYMOUS", False))
 
     # --- Server ---
+    # Bind 0.0.0.0 so a reverse proxy / sibling container can reach the app.
+    # Override with HOST=127.0.0.1 for purely local runs if preferred.
+    host: str = field(default_factory=lambda: os.environ.get("HOST", "0.0.0.0"))
     port: int = field(default_factory=lambda: int(os.environ.get("PORT", "3978")))
 
 

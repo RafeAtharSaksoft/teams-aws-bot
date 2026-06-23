@@ -77,8 +77,12 @@ def create_app() -> Application:
     app.router.add_get("/api/messages", lambda _req: Response(status=200))
     app["agent_app"] = AGENT_APP
     app["adapter"] = AGENT_APP.adapter
+    # jwt_authorization_middleware reads the auth config from here on every
+    # request; without it the middleware raises KeyError('agent_configuration').
+    app["agent_configuration"] = CONNECTION_MANAGER.get_default_connection_configuration()
     return app
 
 
 if __name__ == "__main__":
-    run_app(create_app(), host="localhost", port=get_settings().port)
+    _settings = get_settings()
+    run_app(create_app(), host=_settings.host, port=_settings.port)

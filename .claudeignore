@@ -1,0 +1,10 @@
+# Files AI assistants must not read — they contain live secrets.
+.env
+.env.*
+# ...except the documented template (no real values):
+!.env.example
+
+# Local secret material, if ever present:
+*.pem
+*.key
+manifest.zip

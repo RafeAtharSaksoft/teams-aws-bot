@@ -12,6 +12,10 @@ __pycache__/
 # Teams packaging
 *.zip
 
+# Dev tool logs
+*.log
+devTools/
+
 # OS / editor
 .DS_Store
 .idea/

@@ -1,0 +1,10 @@
+# Caddy auto-provisions and renews a Let's Encrypt cert for {$SITE_ADDRESS}
+# and reverse-proxies all traffic to the bot container on the compose network.
+#
+# {$SITE_ADDRESS} is supplied via the SITE_ADDRESS env var (docker-compose).
+# It MUST be a DNS name that resolves to this host's public IP — Let's Encrypt
+# does not issue certs for bare IPs. Use a domain you own, or <ip>.sslip.io.
+
+{$SITE_ADDRESS} {
+	reverse_proxy bot:3978
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "REPLACE_WITH_ENTRA_CLIENT_ID",
+  "developer": {
+    "name": "Your Team",
+    "websiteUrl": "https://REPLACE_WITH_BOT_DOMAIN",
+    "privacyUrl": "https://REPLACE_WITH_BOT_DOMAIN/privacy",
+    "termsOfUseUrl": "https://REPLACE_WITH_BOT_DOMAIN/terms"
+  },
+  "name": {
+    "short": "AWS Assistant",
+    "full": "Conversational AWS Assistant"
+  },
+  "description": {
+    "short": "Query your AWS account in natural language.",
+    "full": "Ask about EC2 instances, EBS volumes, S3 buckets and AWS costs in plain English. Read-only; access is restricted to an allow-list."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#FF9900",
+  "bots": [
+    {
+      "botId": "REPLACE_WITH_ENTRA_CLIENT_ID",
+      "scopes": ["personal", "team", "groupChat"],
+      "supportsFiles": false,
+      "isNotificationOnly": false
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["REPLACE_WITH_BOT_DOMAIN"]
+}

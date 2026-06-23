@@ -9,6 +9,8 @@ AWS call. Every turn — allowed, denied, or errored — produces one audit reco
 
 from __future__ import annotations
 
+import asyncio
+
 from . import audit, authz, orchestrator
 
 
@@ -54,7 +56,11 @@ async def on_message(context) -> None:
         return
 
     try:
-        result = orchestrator.run(raw_text)
+        # orchestrator.run is synchronous and does blocking network I/O
+        # (LiteLLM + boto3). Run it in a worker thread so it never blocks the
+        # aiohttp event loop — keeps the bot responsive and lets the sync
+        # LiteLLM client run in its supported (no-running-loop) context.
+        result = await asyncio.to_thread(orchestrator.run, raw_text)
         await context.send_activity(result.answer)
         audit.record(
             user=auth.identity,
@@ -68,11 +74,13 @@ async def on_message(context) -> None:
         await context.send_activity(
             "Sorry — something went wrong handling that request. Please try again."
         )
+        # Include the exception type (e.g. "APIConnectionError: Server
+        # disconnected") so transient LLM/AWS failures are diagnosable from logs.
         audit.record(
             user=auth.identity,
             user_display=auth.display_name,
             authorized=True,
             raw_text=raw_text,
             outcome="error",
-            error=str(exc),
+            error=f"{type(exc).__name__}: {exc}",
         )

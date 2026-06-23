@@ -1,0 +1,16 @@
+# Never bake secrets or local cruft into the image.
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+*.md
+teams/
+deploy/
+caddy/
+*.zip
+.pytest_cache/
+.idea/
+.vscode/

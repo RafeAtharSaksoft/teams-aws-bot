@@ -1,0 +1,38 @@
+# Two services: our bot (plain HTTP, internal) + Caddy (HTTPS termination,
+# auto Let's Encrypt). Only Caddy publishes host ports. The bot is reachable
+# from Caddy over the compose network at http://bot:3978.
+#
+# Required on the host before `docker compose up -d`:
+#   - .env       : all bot config/secrets (see .env.example)
+#   - SITE_ADDRESS env (the public domain, e.g. mybot.example.com or
+#                       <elastic-ip>.sslip.io) — used by the Caddyfile.
+
+services:
+  bot:
+    build: .
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3978"
+    expose:
+      - "3978"          # internal only; NOT published to the host
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    depends_on:
+      - bot
+    ports:
+      - "80:80"         # ACME HTTP-01 challenge
+      - "443:443"       # HTTPS
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data       # persists issued certs across restarts
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:
