@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
   "manifestVersion": "1.17",
   "version": "1.0.0",
-  "id": "REPLACE_WITH_ENTRA_CLIENT_ID",
+  "id": "51dbe8ae-5948-438b-8ad8-a50eccf4091e",
   "developer": {
-    "name": "Your Team",
-    "websiteUrl": "https://REPLACE_WITH_BOT_DOMAIN",
-    "privacyUrl": "https://REPLACE_WITH_BOT_DOMAIN/privacy",
-    "termsOfUseUrl": "https://REPLACE_WITH_BOT_DOMAIN/terms"
+    "name": "Saksoft",
+    "websiteUrl": "https://3-108-216-149.sslip.io",
+    "privacyUrl": "https://3-108-216-149.sslip.io/privacy",
+    "termsOfUseUrl": "https://3-108-216-149.sslip.io/terms"
   },
   "name": {
     "short": "AWS Assistant",
@@ -24,12 +24,12 @@
   "accentColor": "#FF9900",
   "bots": [
     {
-      "botId": "REPLACE_WITH_ENTRA_CLIENT_ID",
+      "botId": "51dbe8ae-5948-438b-8ad8-a50eccf4091e",
       "scopes": ["personal", "team", "groupChat"],
       "supportsFiles": false,
       "isNotificationOnly": false
     }
   ],
   "permissions": ["identity", "messageTeamMembers"],
-  "validDomains": ["REPLACE_WITH_BOT_DOMAIN"]
+  "validDomains": ["3-108-216-149.sslip.io"]
 }
